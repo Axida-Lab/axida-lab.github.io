@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Axida Lab Gallery: research, academic activities, students, and moments from our lab." name="description"/>
+<title>团队风采 | Axida Lab</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css" rel="stylesheet"/>
+<style>
+        /* =========================================
+           Gallery Page
+        ========================================= */
+
+        .gallery-intro {
+            padding-bottom: 45px;
+        }
+
+        .gallery-intro .section-heading {
+            margin-bottom: 20px;
+        }
+
+        .gallery-description {
+            max-width: 680px;
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        /* Filter Buttons */
+
+        .gallery-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 35px 0 30px;
+        }
+
+        .gallery-filter {
+            border: 1px solid var(--line);
+            background: white;
+            padding: 10px 18px;
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .gallery-filter:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .gallery-filter.active {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: white;
+        }
+
+        /* Gallery Grid */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            cursor: pointer;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px #182a4512;
+        }
+
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        .gallery-image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: linear-gradient(135deg, #e8eef7, #cbd8e9);
+        }
+
+        .gallery-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .gallery-item:hover .gallery-image img {
+            transform: scale(1.05);
+        }
+
+        .gallery-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(16, 29, 53, .45),
+                transparent 45%
+            );
+            opacity: 0;
+            transition: opacity .3s ease;
+        }
+
+        .gallery-item:hover .gallery-image::after {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            padding: 18px 20px 20px;
+        }
+
+        .gallery-category {
+            display: inline-block;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .gallery-caption h3 {
+            font: 700 16px Manrope, sans-serif;
+            margin: 0 0 7px;
+            color: var(--ink);
+        }
+
+        .gallery-caption p {
+            font-size: 11px;
+            color: var(--muted);
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .gallery-date {
+            font-size: 10px;
+            color: #94a0b1;
+            margin-top: 12px;
+        }
+
+        /* Empty State */
+
+        .gallery-empty {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--muted);
+            border: 1px dashed #cbd5e2;
+            background: var(--paper);
+        }
+
+        /* Lightbox */
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(10, 17, 30, .94);
+            padding: 30px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 78vh;
+            object-fit: contain;
+            border-radius: 3px;
+        }
+
+        .lightbox-caption {
+            color: white;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        .lightbox-caption h3 {
+            font: 700 18px Manrope, sans-serif;
+            margin: 0 0 5px;
+        }
+
+        .lightbox-caption p {
+            color: #b9c5d7;
+            margin: 0;
+            font-size: 12px;
+        }
+
+        .lightbox-close,
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            border: none;
+            background: rgba(255,255,255,.12);
+            color: white;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: background .2s;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: rgba(255,255,255,.25);
+        }
+
+        .lightbox-close {
+            top: 20px;
+            right: 25px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 25px;
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 24px;
+        }
+
+        .lightbox-prev {
+            left: 25px;
+        }
+
+        .lightbox-next {
+            right: 25px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 900px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .gallery-filters {
+                gap: 7px;
+            }
+
+            .gallery-filter {
+                padding: 9px 13px;
+                font-size: 10px;
+            }
+
+            .gallery-caption {
+                padding: 15px;
+            }
+
+            .lightbox {
+                padding: 15px;
+            }
+
+            .lightbox-image {
+                max-height: 70vh;
+            }
+
+            .lightbox-prev {
+                left: 8px;
+            }
+
+            .lightbox-next {
+                right: 8px;
+            }
+
+            .lightbox-prev,
+            .lightbox-next {
+                width: 38px;
+                height: 38px;
+                font-size: 20px;
+            }
+
+            .lightbox-close {
+                top: 12px;
+                right: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="index.html">
+<span class="brand-mark">A</span>
+<span>AXIDA <b>LAB</b></span>
+</a>
+<button aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle">
+        ☰
+    </button>
+<nav class="nav">
+<a href="index.html">首页</a>
+<a href="about.html">关于我们</a>
+<a href="research.html">科研工作</a>
+<a href="members.html">团队成员</a>
+<a href="publications.html">学术论文</a>
+<a href="projects.html">科研项目</a>
+<a href="news.html">新闻动态</a>
+<a class="active" href="gallery.html">团队风采</a>
+<a class="nav-contact" href="contact.html">联系我们</a>
+<a class="language-switch" href="../index.html">EN</a></nav>
+</header>
+<main>
+<!-- Gallery Hero -->
+<section class="page-hero">
+<div class="section-kicker">RESEARCH · PEOPLE · MOMENTS</div>
+<h1>团队生活 <em>Axida Lab.</em></h1>
+<p>
+            A collection of moments from our research, academic activities,
+            teamwork, conferences, competitions, and everyday life in the lab.
+        </p>
+</section>
+ 团队风采 
+<section class="section gallery-intro">
+<div class="section-heading">
+<div>
+<div class="section-kicker">OUR MOMENTS</div>
+<h2>不止于科研。</h2>
+</div>
+</div>
+<p class="gallery-description">
+            Research is more than papers and experiments.
+            Here we share the moments that bring our team together —
+            learning, exploring, collaborating, and growing.
+        </p>
+<!-- Category Filters -->
+<div class="gallery-filters">
+<button class="gallery-filter active" data-filter="all">
+                All Moments
+            </button>
+<button class="gallery-filter" data-filter="academic">
+                学术活动
+            </button>
+<button class="gallery-filter" data-filter="research">
+                科研工作
+            </button>
+<button class="gallery-filter" data-filter="students">
+                学生风采
+            </button>
+<button class="gallery-filter" data-filter="events">
+                活动
+            </button>
+<button class="gallery-filter" data-filter="daily">
+                实验室生活
+            </button>
+</div>
+<!-- Gallery Grid -->
+<div class="gallery-grid" id="galleryGrid">
+<!-- 01 Academic Activity -->
+<article class="gallery-item" data-category="academic" data-description="Participation in academic conferences and presentations." data-image="images/gallery/axida_fengzhentong.jpg" data-title="Conference Participation">
+<div class="gallery-image">
+<img alt="Axida Lab academic exchange" loading="lazy" src="../images/gallery/axida_fengzhentong.jpg"/>
+</div>
+<div class="gallery-caption">
+<span class="gallery-category">学术活动</span>
+<h3>参加学术会议</h3>
+<p>在 2025 年可信大数据与人工智能国际会议上交流研究成果</p>
+<div class="gallery-date">Conference</div>
+</div>
+</article>
+<!-- 02 Conference -->
+<article class="gallery-item" data-category="academic" data-description="Participation in academic conferences and having a good chance to meet my advisor." data-image="images/gallery/axida_yoshinaga.jpg" data-title="Conference Participation">
+<div class="gallery-image">
+<img alt="Axida Lab at an academic conference" loading="lazy" src="../images/gallery/axida_yoshinaga.jpg"/>
+</div>
+<div class="gallery-caption">
+<span class="gallery-category">学术活动</span>
+<h3>参加学术会议</h3>
+<p>在 2025 年可信大数据与人工智能国际会议期间与导师交流</p>
+<div class="gallery-date">Conference</div>
+</div>
+</article>
+<!-- 03 Research -->
+<article class="gallery-item" data-category="research" data-description="Experiments, discussions, and research work." data-image="images/gallery/comming.png" data-title="Research in Progress">
+<div class="gallery-image">
+<img alt="Research work in Axida Lab" loading="lazy" src="../images/gallery/comming.png"/>
+</div>
+<div class="gallery-caption">
+<span class="gallery-category">科研工作</span>
+<h3>科研进行时</h3>
+<p>让想法逐步转化为实验与成果。</p>
+<div class="gallery-date">科研工作</div>
+</div>
+</article>
+<!-- 04 Students -->
+<article class="gallery-item" data-category="students" data-description="Our students working and learning together." data-image="images/gallery/comming.png" data-title="Student Team">
+<div class="gallery-image">
+<img alt="Axida Lab student team" loading="lazy" src="../images/gallery/comming.png"/>
+</div>
+<div class="gallery-caption">
+<span class="gallery-category">学生风采</span>
+<h3>学生团队</h3>
+<p>共同学习、编程、讨论与成长。</p>
+<div class="gallery-date">Teamwork</div>
+</div>
+</article>
+<!-- 05 Competition -->
+<article class="gallery-item" data-category="events" data-description="Students participating in competitions and challenges." data-image="images/gallery/comming.png" data-title="Competition Moments">
+<div class="gallery-image">
+<img alt="Axida Lab students at a competition" loading="lazy" src="../images/gallery/comming.png"/>
+</div>
+<div class="gallery-caption">
+<span class="gallery-category">活动</span>
+<h3>竞赛瞬间</h3>
+<p>挑战、协作与收获。</p>
+<div class="gallery-date">Competition</div>
+</div>
+</article>
+<!-- 06 Lab Life -->
+<article class="gallery-item" data-category="daily" data-description="Everyday moments of learning and collaboration." data-image="images/gallery/comming.png" data-title="Life in the Lab">
+<div class="gallery-image">
+<img alt="Daily life in Axida Lab" loading="lazy" src="../images/gallery/lab_life_20261201.jpg"/>
+</div>
+<div class="gallery-caption">
+<span class="gallery-category">实验室生活</span>
+<h3>实验室日常</h3>
+<p>记录让科研生活更加充实的点滴。</p>
+<div class="gallery-date">Daily Life</div>
+</div>
+</article>
+</div>
+<div class="gallery-empty" id="galleryEmpty">
+<p>该类别暂时还没有照片。</p>
+</div>
+</section>
+</main>
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+<button aria-label="Close" class="lightbox-close" id="lightboxClose">×</button>
+<button aria-label="Previous image" class="lightbox-prev" id="lightboxPrev">‹</button>
+<div class="lightbox-content">
+<img alt="" class="lightbox-image" id="lightboxImage" src=""/>
+<div class="lightbox-caption">
+<h3 id="lightboxTitle"></h3>
+<p id="lightboxDescription"></p>
+</div>
+</div>
+<button aria-label="Next image" class="lightbox-next" id="lightboxNext">›</button>
+</div>
+<footer class="footer">
+<a class="brand brand-footer" href="index.html">
+<span class="brand-mark">A</span>
+<span>AXIDA <b>LAB</b></span>
+</a>
+<span>
+        © <span data-year=""></span> Axida Lab 版权所有。
+    </span>
+<a href="index.html">返回首页 ↑</a>
+</footer>
+<script src="../script.js"></script>
+<script>
+    /* =========================================
+       Gallery Filtering
+    ========================================= */
+
+    const filterButtons = document.querySelectorAll(".gallery-filter");
+    const galleryItems = document.querySelectorAll(".gallery-item");
+    const galleryEmpty = document.getElementById("galleryEmpty");
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const filter = button.dataset.filter;
+
+            filterButtons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            let visibleCount = 0;
+
+            galleryItems.forEach(item => {
+
+                const category = item.dataset.category;
+
+                if (filter === "all" || category === filter) {
+
+                    item.classList.remove("hidden");
+                    visibleCount++;
+
+                } else {
+
+                    item.classList.add("hidden");
+
+                }
+
+            });
+
+            galleryEmpty.style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        });
+
+    });
+
+
+    /* =========================================
+       Lightbox
+    ========================================= */
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxDescription = document.getElementById("lightboxDescription");
+
+    const closeButton = document.getElementById("lightboxClose");
+    const prevButton = document.getElementById("lightboxPrev");
+    const nextButton = document.getElementById("lightboxNext");
+
+    let currentIndex = 0;
+    let visibleItems = [];
+
+
+    function updateVisibleItems() {
+
+        visibleItems = Array.from(galleryItems).filter(item => {
+            return !item.classList.contains("hidden");
+        });
+
+    }
+
+
+    function showImage(index) {
+
+        updateVisibleItems();
+
+        if (visibleItems.length === 0) return;
+
+        currentIndex =
+            (index + visibleItems.length) % visibleItems.length;
+
+        const item = visibleItems[currentIndex];
+
+        lightboxImage.src = item.dataset.image;
+        lightboxImage.alt = item.dataset.title;
+
+        lightboxTitle.textContent = item.dataset.title;
+        lightboxDescription.textContent = item.dataset.description;
+
+    }
+
+
+    function openLightbox(item) {
+
+        updateVisibleItems();
+
+        currentIndex = visibleItems.indexOf(item);
+
+        showImage(currentIndex);
+
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    function closeLightbox() {
+
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+
+    }
+
+
+    function showNext() {
+        showImage(currentIndex + 1);
+    }
+
+
+    function showPrevious() {
+        showImage(currentIndex - 1);
+    }
+
+
+    galleryItems.forEach(item => {
+
+        item.addEventListener("click", () => {
+            openLightbox(item);
+        });
+
+    });
+
+
+    closeButton.addEventListener("click", closeLightbox);
+
+    nextButton.addEventListener("click", showNext);
+
+    prevButton.addEventListener("click", showPrevious);
+
+
+    /* Close when clicking outside the image */
+
+    lightbox.addEventListener("click", event => {
+
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+
+    });
+
+
+    /* Keyboard Controls */
+
+    document.addEventListener("keydown", event => {
+
+        if (!lightbox.classList.contains("open")) return;
+
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+
+        if (event.key === "ArrowRight") {
+            showNext();
+        }
+
+        if (event.key === "ArrowLeft") {
+            showPrevious();
+        }
+
+    });
+
+</script>
+</body>
+</html>
