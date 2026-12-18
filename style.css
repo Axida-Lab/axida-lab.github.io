@@ -1142,3 +1142,31 @@ a {
  .focus-grid { grid-template-columns:1fr; gap:12px; }
  .focus-media { height:170px; }
 }
+
+
+/* Axida Lab vector brand integration */
+.brand {
+    gap: 0;
+    flex: 0 0 auto;
+}
+.brand-logo {
+    display: block;
+    width: auto;
+    height: 46px;
+    max-width: 190px;
+    object-fit: contain;
+}
+.brand-logo-footer {
+    height: 34px;
+    max-width: 145px;
+}
+@media (max-width: 680px) {
+    .brand-logo {
+        height: 40px;
+        max-width: 165px;
+    }
+    .brand-logo-footer {
+        height: 30px;
+        max-width: 130px;
+    }
+}
