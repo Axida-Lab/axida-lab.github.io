@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="570" viewBox="50 170 1450 570" role="img" aria-labelledby="title desc">
+  <title id="title">Axida Lab</title>
+  <desc id="desc">A blue technology-themed Axida Lab logo with an orbital swoosh and connected network nodes.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#078fe0"/><stop offset=".48" stop-color="#0755a8"/><stop offset="1" stop-color="#062b66"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#04c8f4"/><stop offset=".55" stop-color="#0789df"/><stop offset="1" stop-color="#0750a6"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9eafa"/><stop offset="1" stop-color="#0875c9"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#fff"/>
+  <!-- orbital sweep -->
+  <path d="M590 603 C365 708 88 680 91 574 C93 505 184 439 304 389 C199 453 135 515 139 566 C147 651 364 664 590 603Z" fill="url(#cyan)"/>
+  <path d="M188 610 C305 510 425 438 610 405 C476 466 370 540 278 610Z" fill="url(#blue)"/>
+  <!-- angular A -->
+  <path d="M198 585 L395 292 Q403 280 418 280 L473 280 Q487 280 495 294 L601 583 L513 583 L424 386 L306 562Z" fill="url(#blue)"/>
+  <path d="M335 500 L382 432 L424 510 L335 510Z" fill="#fff" opacity=".98"/>
+  <!-- pixel accents -->
+  <g fill="#08b9eb"><rect x="361" y="566" width="27" height="27"/><rect x="397" y="536" width="27" height="27"/><rect x="433" y="506" width="27" height="27"/></g>
+  <!-- wordmark -->
+  <g fill="url(#blue)" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-style="italic">
+    <text x="610" y="605" font-size="245" letter-spacing="-12">xida</text>
+    <text x="1110" y="729" font-size="128" letter-spacing="-5">Lab</text>
+  </g>
+  <!-- stylized i dot accent -->
+  <path d="M836 416 L886 416 L878 457 L828 457Z" fill="#08aee5"/>
+  <!-- network constellation -->
+  <g fill="none" stroke="url(#cyan)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M505 338 L711 270 L842 311 L959 207 L1120 246 L1245 316 L1360 430"/>
+    <path d="M711 270 L659 367 L842 311 L940 370 L1045 288 L1120 246 L1187 352 L1360 430"/>
+    <path d="M842 311 L959 207 L1045 288 L1187 352 L1245 316"/>
+  </g>
+  <g fill="#078bd5"><circle cx="711" cy="270" r="19"/><circle cx="842" cy="311" r="19"/><circle cx="1045" cy="288" r="19"/><circle cx="1120" cy="246" r="19"/><circle cx="1245" cy="316" r="19"/></g>
+  <g fill="#08c4ec"><circle cx="959" cy="207" r="22"/><circle cx="1187" cy="352" r="19"/><circle cx="1360" cy="430" r="23"/><circle cx="659" cy="367" r="16" opacity=".55"/><circle cx="940" cy="370" r="16" opacity=".55"/></g>
+  <!-- lab motion lines -->
+  <path d="M610 652 H1095" stroke="url(#fade)" stroke-width="13" fill="none"/>
+  <path d="M610 690 H1080" stroke="url(#fade)" stroke-width="13" fill="none"/>
+  <path d="M610 652 H1095 M610 690 H1080" stroke-linecap="round" fill="none"/>
+</svg>
